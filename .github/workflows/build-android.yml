@@ -36,7 +36,7 @@ jobs:
             export MK_KS_PASS="$KS_PASS"
             gradle --no-daemon assembleRelease bundleRelease
           else
-            gradle --no-daemon assembleDebug
+            gradle --no-daemon assembleDebug bundleDebug
           fi
       - uses: actions/upload-artifact@v4
         with:

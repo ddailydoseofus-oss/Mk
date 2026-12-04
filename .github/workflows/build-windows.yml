@@ -1,0 +1,25 @@
+name: Build Windows Desktop App (.exe)
+on:
+  workflow_dispatch:
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Locate project root
+        shell: bash
+        run: echo "ROOT=MK-Electricals-Ops-source" >> "$GITHUB_ENV"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Install Electron dependencies
+        working-directory: MK-Electricals-Ops-source/desktop
+        run: npm install
+      - name: Build Windows Installer and Portable app
+        working-directory: MK-Electricals-Ops-source/desktop
+        run: npm run build:win
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MK-Electricals-Ops-v7.1-Windows-EXE
+          path: |
+            MK-Electricals-Ops-source/desktop/dist/*.exe

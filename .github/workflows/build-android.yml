@@ -1,5 +1,7 @@
 name: Build Android App (Signed APK + Play AAB)
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 jobs:
   build:

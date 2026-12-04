@@ -46,7 +46,7 @@ jobs:
           fi
       - uses: actions/upload-artifact@v4
         with:
-          name: MK-Electricals-Ops-v6.0-android
+          name: MK-Electricals-Ops-v7.1-android
           path: |
             ${{ env.ROOT }}/android/app/build/outputs/apk/**/*.apk
             ${{ env.ROOT }}/android/app/build/outputs/bundle/**/*.aab

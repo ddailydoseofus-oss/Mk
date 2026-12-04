@@ -14,10 +14,11 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-      - uses: android-actions/setup-android@v3
       - name: Install Android SDK 36 and Build Tools
         run: yes | sdkmanager "platforms;android-36" "build-tools;36.0.0" > /dev/null || true
       - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '9.6.1'
       - name: Decode signing keystore
         env:
           KS_B64: ${{ secrets.KEYSTORE_BASE64 }}
